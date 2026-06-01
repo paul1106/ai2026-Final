@@ -1,8 +1,8 @@
 import json
 import datetime
 from openai import OpenAI
-from schema import EXTRACT_TOOL
-from prompt import SYSTEM_PROMPT, FEW_SHOT_EXAMPLES
+from .schema import EXTRACT_TOOL
+from .prompt import SYSTEM_PROMPT, FEW_SHOT_EXAMPLES
 
 CLIENT = OpenAI(
     base_url="http://localhost:8000/v1",

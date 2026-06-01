@@ -75,7 +75,7 @@ def validate(output: dict) -> list[str]:
     ctx = output.get("context", {})
     if ctx.get("time_period") not in VALID_TIME_PERIOD:
         errors.append(f"context.time_period 必須是 {VALID_TIME_PERIOD}")
-    if not isinstance(ctx.get("raw_input"), str):
-        errors.append("context.raw_input 必須是字串")
+    if ctx.get("raw_input") is not None and not isinstance(ctx.get("raw_input"), str):
+        errors.append("context.raw_input 必須是字串或 null")
 
     return errors
