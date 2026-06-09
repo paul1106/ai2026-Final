@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+results.json
+.env
+.env.*
+.last_*.json
+.case*_*.json
+user_feedback.csv
+outputs/
+CLAUDE.md
+.claude/

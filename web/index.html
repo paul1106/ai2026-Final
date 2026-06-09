@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LINEGO · Group 10</title>
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main class="map-stage" aria-label="Route map">
+        <div id="map" class="map"></div>
+
+        <section id="linegoSidebar" class="route-sidebar is-search-only" aria-label="LINEGO route planner">
+          <header class="sidebar-top">
+            <div class="brand-lockup">
+              <div class="brand-symbol">
+                <img src="/asset/logo.jpg" alt="" />
+              </div>
+              <div>
+                <p class="brand-title">LINEGO · Group 10</p>
+                <p class="brand-caption">Multi-modal route decisions</p>
+              </div>
+            </div>
+            <div class="sidebar-actions">
+              <button class="icon-button" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">
+                <span class="toggle-icon" aria-hidden="true"></span>
+              </button>
+              <button class="icon-button" id="closeResults" type="button" aria-label="Close route results" hidden>
+                <span class="close-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </header>
+
+          <form class="search-form" id="routeForm">
+            <label class="sr-only" for="tripText">Travel request</label>
+            <div class="search-shell">
+              <input
+                class="search-input"
+                id="tripText"
+                type="search"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Travel request"
+                placeholder="明天早上九點從台北車站去北投，兩個人，少走路"
+                value="明天早上九點從台北車站去北投，兩個人，少走路"
+              />
+              <button class="search-button" id="runButton" type="submit" aria-label="Find routes">
+                <span class="search-glyph" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <section class="results-panel" id="resultsPanel" aria-label="Recommended routes" hidden>
+            <section class="route-list-view" id="routeListView">
+              <div class="results-header panel-heading">
+                <div>
+                  <p class="kicker">Recommended routes</p>
+                  <h1 id="resultTitle">Routes</h1>
+                </div>
+              </div>
+
+              <div id="noticeBar" class="notice-bar" hidden></div>
+
+              <div id="recommendationList" class="recommendation-list"></div>
+
+              <details class="option-drawer panel-section" id="optionDrawer" open>
+                <summary class="results-header panel-heading">
+                  <span>
+                    <span class="kicker">Other options</span>
+                  </span>
+                  <span class="section-count" id="optionCount">0</span>
+                </summary>
+                <div id="optionList" class="option-list"></div>
+              </details>
+            </section>
+
+            <section class="route-details" id="routeDetails" aria-label="Selected route details" hidden>
+              <div class="details-heading panel-heading">
+                <button class="back-button" id="backToRoutes" type="button" aria-label="Back to route list">
+                  <span aria-hidden="true">←</span>
+                </button>
+                <div>
+                  <p class="kicker">Selected route</p>
+                  <h2 id="selectedHeading">Route details</h2>
+                </div>
+              </div>
+              <div id="segmentList" class="segment-list"></div>
+            </section>
+          </section>
+        </section>
+
+        <div class="loading-layer" id="loadingLayer" hidden>
+          <div class="loading-card">
+            <div class="loading-orbit" aria-hidden="true"></div>
+            <strong id="loadingTitle">Parsing request</strong>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
